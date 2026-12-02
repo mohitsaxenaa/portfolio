@@ -1,368 +1,1252 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#f4f1ea" />
-<meta name="description" content="Mohit Saxena — AI product builder working on Claude Skills, MCP integrations, AI agents, n8n automation and enterprise workflows." />
-<title>Mohit Saxena — AI, Product & Engineering</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-tailwind.config={theme:{extend:{colors:{paper:'#f4f1ea',ink:'#111827',forest:'#174b3b',lime:'#c9f06b',lilac:'#dcd5ff',muted:'#667085'},fontFamily:{sans:['Inter','ui-sans-serif','system-ui','sans-serif'],display:['Manrope','Inter','ui-sans-serif','sans-serif'],mono:['DM Mono','monospace']},boxShadow:{soft:'0 18px 60px rgba(17,24,39,.08)',card:'0 8px 30px rgba(17,24,39,.06)'}}}};
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>
-@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
-html{scroll-padding-top:88px}
-body{background:#f4f1ea}
-/* components */
-.pill{border-radius:9999px;border:1px solid rgba(23,75,59,.15);background:#fff;padding:.375rem .75rem;font-size:.75rem;font-weight:600;color:#174b3b;transition:.25s}
-.pill:hover{background:#174b3b;color:#fff;transform:translateY(-2px)}
-.tag{border-radius:.375rem;background:#f4f1ea;padding:.25rem .625rem;transition:.2s}
-.tag:hover{background:#c9f06b;color:#111827}
-.navl{position:relative;padding:.5rem 0;font-size:.875rem;font-weight:500;color:rgba(17,24,39,.7);transition:color .2s}
-.navl::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:0;background:#174b3b;transition:width .3s}
-.navl:hover,.navl.on{color:#174b3b}.navl:hover::after,.navl.on::after{width:100%}
-.lnk{margin-top:1.5rem;display:inline-flex;font-size:.875rem;font-weight:700;color:#174b3b}
-.lnk:hover{text-decoration:underline}
-.card{background:#fff;border:1px solid rgba(17,24,39,.1);border-radius:1.5rem;padding:1.75rem;box-shadow:0 8px 30px rgba(17,24,39,.06)}
-.dk{border-radius:1rem;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);padding:1.5rem}
-.exp{background:#fff;border:1px solid rgba(17,24,39,.05);border-left:4px solid transparent;border-radius:1.5rem;padding:2rem;box-shadow:0 8px 30px rgba(17,24,39,.06)}
-.exp:hover{border-left-color:#174b3b}
-.bul li{position:relative;padding-left:1.4rem}
-.bul li::before{content:"↗";position:absolute;left:0;font-weight:700;color:#174b3b}
-.btn{position:relative;overflow:hidden;transition:transform .25s,background .25s,color .25s}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.4) 50%,transparent 60%);transform:translateX(-100%)}
-.btn:hover::after{transform:translateX(100%);transition:transform .7s}
-.btn:hover{transform:translateY(-3px)}
-/* spotlight that follows the cursor */
-.spot{position:relative;overflow:hidden}
-.spot::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(23,75,59,.10),transparent 65%)}
-.dk.spot::before,.spot.on-dark::before{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(201,240,107,.16),transparent 65%)}
-.spot:hover::before{opacity:1}
-.spot>*{position:relative}
-/* animated gradient border */
-.glow{border-radius:1.5rem;padding:2px;background:conic-gradient(from var(--a),#c9f06b,#174b3b,#dcd5ff,#c9f06b);animation:spin 6s linear infinite}
-@keyframes spin{to{--a:360deg}}
-/* motion */
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.rise{animation:rise .85s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s),border-color .3s,box-shadow .3s}
-.reveal.visible{opacity:1;transform:none}
-.reveal.done{transition-delay:0s!important}
-.card.visible:hover,.dk.visible:hover,.exp.visible:hover{transform:translateY(-6px);box-shadow:0 22px 60px rgba(17,24,39,.14)}
-.exp.visible:hover{transform:translateX(6px)}
-@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.15)}}
-.blob{animation:drift 14s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.floaty{animation:floaty 5s ease-in-out infinite}
-@keyframes marquee{to{transform:translateX(-50%)}}
-.track{display:flex;width:max-content;animation:marquee 38s linear infinite}
-.track:hover{animation-play-state:paused}
-@keyframes run{to{left:100%}}
-.ln{position:relative;flex:1;min-width:28px;height:2px;background:rgba(255,255,255,.15);overflow:hidden}
-.ln::after{content:"";position:absolute;top:0;left:-35%;width:35%;height:100%;background:#c9f06b;animation:run 1.8s linear infinite}
-@keyframes hl{to{background-size:100% 100%}}
-.hl{background:linear-gradient(transparent 64%,rgba(201,240,107,.9) 64%) no-repeat;background-size:0 100%;animation:hl .9s .9s forwards}
-.reveal .hl{animation:none}.reveal.visible .hl{animation:hl .9s .35s forwards}
-@keyframes blink{50%{opacity:0}}
-.caret{display:inline-block;width:3px;height:.9em;background:#174b3b;margin-left:3px;vertical-align:-.08em;animation:blink 1s steps(1) infinite}
-@keyframes ping{75%,100%{transform:scale(2.2);opacity:0}}
-.dot::after{content:"";position:absolute;inset:0;border-radius:9999px;background:#174b3b;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
-#tilt{transition:transform .15s ease-out;transform-style:preserve-3d}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}.hl{background-size:100% 100%}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f1ea" />
+  <meta name="description"
+    content="Mohit Saxena — AI product builder working on Claude Skills, MCP integrations, AI agents, n8n automation and enterprise workflows." />
+  <title>Mohit Saxena — AI, Product & Engineering</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23174b3b'/%3E%3Ctext x='32' y='44' font-family='Arial, Helvetica, sans-serif' font-size='30' font-weight='800' fill='%23f4f1ea' text-anchor='middle'%3EMS%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#f4f1ea',
+            ink: '#111827',
+            forest: '#174b3b',
+            lime: '#c9f06b',
+            lilac: '#dcd5ff',
+            muted: '#667085'
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'ui-sans-serif', 'sans-serif'],
+            mono: ['DM Mono', 'monospace']
+          },
+          boxShadow: {
+            soft: '0 18px 60px rgba(17,24,39,.08)',
+            card: '0 8px 30px rgba(17,24,39,.06)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    @property --a {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false
+    }
+
+    html {
+      scroll-padding-top: 88px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background: #f4f1ea;
+      overflow-x: hidden;
+    }
+
+    /* components */
+    .pill {
+      border-radius: 9999px;
+      border: 1px solid rgba(23, 75, 59, .15);
+      background: #fff;
+      padding: .375rem .75rem;
+      font-size: .75rem;
+      font-weight: 600;
+      color: #174b3b;
+      transition: .25s
+    }
+
+    .pill:hover {
+      background: #174b3b;
+      color: #fff;
+      transform: translateY(-2px)
+    }
+
+    .tag {
+      border-radius: .375rem;
+      background: #f4f1ea;
+      padding: .25rem .625rem;
+      transition: .2s
+    }
+
+    .tag:hover {
+      background: #c9f06b;
+      color: #111827
+    }
+
+    .navl {
+      position: relative;
+      padding: .5rem 0;
+      font-size: .875rem;
+      font-weight: 500;
+      color: rgba(17, 24, 39, .7);
+      transition: color .2s
+    }
+
+    .navl::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      height: 2px;
+      width: 0;
+      background: #174b3b;
+      transition: width .3s
+    }
+
+    .navl:hover,
+    .navl.on {
+      color: #174b3b
+    }
+
+    .navl:hover::after,
+    .navl.on::after {
+      width: 100%
+    }
+
+    .lnk {
+      margin-top: 1.5rem;
+      display: inline-flex;
+      font-size: .875rem;
+      font-weight: 700;
+      color: #174b3b
+    }
+
+    .lnk:hover {
+      text-decoration: underline
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid rgba(17, 24, 39, .1);
+      border-radius: 1.5rem;
+      padding: 1.75rem;
+      box-shadow: 0 8px 30px rgba(17, 24, 39, .06)
+    }
+
+    .dk {
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(255, 255, 255, .04);
+      padding: 1.5rem
+    }
+
+    .exp {
+      background: #fff;
+      border: 1px solid rgba(17, 24, 39, .05);
+      border-left: 4px solid transparent;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 8px 30px rgba(17, 24, 39, .06)
+    }
+
+    .exp:hover {
+      border-left-color: #174b3b
+    }
+
+    .bul li {
+      position: relative;
+      padding-left: 1.4rem
+    }
+
+    .bul li::before {
+      content: "↗";
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      color: #174b3b
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s, background .25s, color .25s
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .4) 50%, transparent 60%);
+      transform: translateX(-100%)
+    }
+
+    .btn:hover::after {
+      transform: translateX(100%);
+      transition: transform .7s
+    }
+
+    .btn:hover {
+      transform: translateY(-3px)
+    }
+
+    /* spotlight that follows the cursor */
+    .spot {
+      position: relative;
+      overflow: hidden
+    }
+
+    .spot::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity .3s;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(23, 75, 59, .10), transparent 65%)
+    }
+
+    .dk.spot::before,
+    .spot.on-dark::before {
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 240, 107, .16), transparent 65%)
+    }
+
+    .spot:hover::before {
+      opacity: 1
+    }
+
+    .spot>* {
+      position: relative
+    }
+
+    /* animated gradient border */
+    .glow {
+      border-radius: 1.5rem;
+      padding: 2px;
+      background: conic-gradient(from var(--a), #c9f06b, #174b3b, #dcd5ff, #c9f06b);
+      animation: spin 6s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        --a: 360deg
+      }
+    }
+
+    /* motion */
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(26px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .rise {
+      animation: rise .85s cubic-bezier(.2, .7, .2, 1) both;
+      animation-delay: var(--d, 0s)
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease var(--d, 0s), transform .7s ease var(--d, 0s), border-color .3s, box-shadow .3s
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    .reveal.done {
+      transition-delay: 0s !important
+    }
+
+    .card.visible:hover,
+    .dk.visible:hover,
+    .exp.visible:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 60px rgba(17, 24, 39, .14)
+    }
+
+    .exp.visible:hover {
+      transform: translateX(6px)
+    }
+
+    @keyframes drift {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1)
+      }
+
+      50% {
+        transform: translate(40px, -30px) scale(1.15)
+      }
+    }
+
+    .blob {
+      animation: drift 14s ease-in-out infinite
+    }
+
+    @keyframes floaty {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    .floaty {
+      animation: floaty 5s ease-in-out infinite
+    }
+
+    @keyframes marquee {
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .track {
+      display: flex;
+      width: max-content;
+      animation: marquee 38s linear infinite
+    }
+
+    .track:hover {
+      animation-play-state: paused
+    }
+
+    @keyframes run {
+      to {
+        left: 100%
+      }
+    }
+
+    .ln {
+      position: relative;
+      flex: 1;
+      min-width: 28px;
+      height: 2px;
+      background: rgba(255, 255, 255, .15);
+      overflow: hidden
+    }
+
+    .ln::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -35%;
+      width: 35%;
+      height: 100%;
+      background: #c9f06b;
+      animation: run 1.8s linear infinite
+    }
+
+    @keyframes hl {
+      to {
+        background-size: 100% 100%
+      }
+    }
+
+    .hl {
+      background: linear-gradient(transparent 64%, rgba(201, 240, 107, .9) 64%) no-repeat;
+      background-size: 0 100%;
+      animation: hl .9s .9s forwards
+    }
+
+    .reveal .hl {
+      animation: none
+    }
+
+    .reveal.visible .hl {
+      animation: hl .9s .35s forwards
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0
+      }
+    }
+
+    .caret {
+      display: inline-block;
+      width: 3px;
+      height: .9em;
+      background: #174b3b;
+      margin-left: 3px;
+      vertical-align: -.08em;
+      animation: blink 1s steps(1) infinite
+    }
+
+    @keyframes ping {
+
+      75%,
+      100% {
+        transform: scale(2.2);
+        opacity: 0
+      }
+    }
+
+    .dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: #174b3b;
+      animation: ping 1.8s cubic-bezier(0, 0, .2, 1) infinite
+    }
+
+    #tilt {
+      transition: transform .15s ease-out;
+      transform-style: preserve-3d
+    }
+
+    /* ---------- RESPONSIVE FIXES ---------- */
+    img,
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Better mobile line-height & word breaking */
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    li,
+    a {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    /* Ensure no horizontal overflow on small screens */
+    .max-w-7xl,
+    .max-w-2xl,
+    .max-w-4xl {
+      max-width: 100%;
+    }
+
+    @media (max-width: 640px) {
+
+      /* Reduce excessive padding on mobile */
+      .card {
+        padding: 1.25rem;
+      }
+
+      .dk {
+        padding: 1.25rem;
+      }
+
+      .exp {
+        padding: 1.25rem;
+      }
+
+      /* Stack columns, adjust hero */
+      .hero-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      /* Marquee font slightly smaller */
+      .track {
+        font-size: 10px;
+      }
+
+      /* Nav links full-width dropdown */
+      #navLinks {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+      }
+
+      /* Fix the "2 weeks → hours" stat so it doesn't overflow */
+      .stat-arrow {
+        font-size: 2rem;
+      }
+
+      /* Make the astrology card background SVG layers not overflow */
+      .card.spot.reveal.relative {
+        background-size: cover;
+      }
+
+      /* Dark section inner grid becomes single column */
+      .grid.gap-4.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: 1fr;
+      }
+
+      /* Toolkit grid stacks */
+      .mt-12.grid.gap-4.sm\:grid-cols-2.lg\:grid-cols-4 {
+        grid-template-columns: 1fr;
+      }
+
+      /* Experience cards: single column */
+      .exp.reveal.grid.gap-6.md\:grid-cols-\[210px_1fr\] {
+        grid-template-columns: 1fr;
+      }
+
+      /* Hero portrait max-width */
+      .max-w-lg {
+        max-width: 100%;
+      }
+
+      /* Contact section padding */
+      section#contact {
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      /* Buttons full width on very small */
+      .btn.mt-2.inline-flex {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Summit photo grid stack */
+      .grid.grid-cols-2.gap-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .grid.grid-cols-2.gap-3>.mt-8 {
+        margin-top: 0;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .font-display.text-5xl {
+        font-size: 2.6rem;
+      }
+
+      .font-display.text-4xl {
+        font-size: 2rem;
+      }
+
+      .font-display.text-3xl {
+        font-size: 1.6rem;
+      }
+
+      .text-2xl {
+        font-size: 1.35rem;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none
+      }
+
+      .hl {
+        background-size: 100% 100%
+      }
+    }
+  </style>
 </head>
+
 <body class="font-sans text-ink antialiased selection:bg-lime selection:text-ink">
-<div id="prog" class="fixed left-0 top-0 z-[60] h-1 w-0 bg-gradient-to-r from-forest via-lime to-lilac"></div>
+  <div id="prog" class="fixed left-0 top-0 z-[60] h-1 w-0 bg-gradient-to-r from-forest via-lime to-lilac"></div>
 
-<header class="sticky top-0 z-50 border-b border-ink/10 bg-paper/85 backdrop-blur-xl">
-<nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
-<a href="#home" class="font-display text-xl font-extrabold tracking-tight">mohit<span class="text-forest">.</span></a>
-<button id="menuButton" class="rounded-xl border border-ink/15 p-2 md:hidden" aria-label="Toggle menu" aria-expanded="false"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<div id="navLinks" class="hidden absolute left-0 right-0 top-full flex-col gap-1 border-b border-ink/10 bg-paper px-5 pb-5 md:static md:flex md:flex-row md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0">
-<a class="nav-link navl" href="#about">About</a><a class="nav-link navl" href="#projects">AI projects</a><a class="nav-link navl" href="#experience">Experience</a><a class="nav-link navl" href="#toolkit">Toolkit</a><a class="nav-link navl" href="#beyond">Beyond work</a>
-<a href="resume.pdf" download class="btn mt-2 inline-flex justify-center rounded-full bg-forest px-5 py-2.5 text-sm font-bold text-white hover:bg-ink md:mt-0">Download résumé ↓</a>
-</div>
-</nav>
-</header>
+  <header class="sticky top-0 z-50 border-b border-ink/10 bg-paper/85 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8" aria-label="Main navigation">
+      <a href="#home" class="font-display text-xl font-extrabold tracking-tight">mohit<span
+          class="text-forest">.</span></a>
+      <button id="menuButton" class="rounded-xl border border-ink/15 p-2 md:hidden" aria-label="Toggle menu"
+        aria-expanded="false"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg></button>
+      <div id="navLinks"
+        class="hidden absolute left-0 right-0 top-full flex-col gap-1 border-b border-ink/10 bg-paper px-5 pb-5 md:static md:flex md:flex-row md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0">
+        <a class="nav-link navl" href="#about">About</a><a class="nav-link navl" href="#projects">AI projects</a><a
+          class="nav-link navl" href="#experience">Experience</a><a class="nav-link navl" href="#toolkit">Toolkit</a><a
+          class="nav-link navl" href="#beyond">Beyond work</a>
+        <a href="resume.pdf" download
+          class="btn mt-2 inline-flex justify-center rounded-full bg-forest px-5 py-2.5 text-sm font-bold text-white hover:bg-ink md:mt-0">Download
+          résumé ↓</a>
+      </div>
+    </nav>
+  </header>
 
-<main>
-<!-- HERO -->
-<section id="home" class="relative overflow-hidden px-5 pb-16 pt-16 lg:px-8 lg:pb-24 lg:pt-24">
-<div class="blob pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-lilac/70 blur-3xl"></div>
-<div class="blob pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-lime/40 blur-3xl" style="animation-delay:-6s"></div>
-<div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.12fr_.88fr]">
-<div>
-<div class="rise mb-7 inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/70 px-4 py-2 text-xs font-semibold text-forest shadow-sm"><span class="relative h-2 w-2 rounded-full bg-forest dot"></span> ASSOCIATE CONSULTANT · SAKSOFT · INDIA</div>
-<p class="rise font-mono text-xs uppercase tracking-[.22em] text-forest" style="--d:.1s">AI • Product • Engineering</p>
-<h1 class="rise mt-5 font-display text-5xl font-extrabold leading-[1.02] tracking-[-.05em] sm:text-6xl lg:text-7xl" style="--d:.2s">Mohit<br><span class="hl text-forest">Saxena.</span></h1>
-<h2 class="rise mt-7 max-w-2xl text-2xl font-bold leading-snug tracking-tight sm:text-3xl" style="--d:.35s">I build <span id="rot" class="text-forest">AI agents</span><span class="caret"></span> that solve real workflow problems.</h2>
-<p class="rise mt-5 max-w-2xl text-base leading-8 text-ink/65 sm:text-lg" style="--d:.5s">I work across AI engineering, agentic workflows, product development and enterprise integrations. I connect LLMs to the tools teams already use, add human review where it matters, and turn ideas into solutions that help people do better work.</p>
-<div class="rise mt-8 flex flex-wrap gap-3" style="--d:.65s">
-<a href="#projects" class="btn rounded-full bg-forest px-6 py-3 text-sm font-bold text-white shadow-soft hover:bg-ink">See my AI projects ↗</a>
-<a href="resume.pdf" download class="btn rounded-full border border-ink/20 bg-white/60 px-6 py-3 text-sm font-bold hover:border-forest hover:text-forest">Download résumé ↓</a>
-</div>
-</div>
-<div class="rise relative mx-auto w-full max-w-lg" style="--d:.4s">
-<div id="tilt" class="relative overflow-hidden rounded-[2rem] bg-ink p-3 text-white shadow-2xl">
-<div class="blob absolute -right-20 -top-20 h-64 w-64 rounded-full bg-forest blur-3xl"></div>
-<div class="relative aspect-[4/4.5] overflow-hidden rounded-[1.45rem] bg-gradient-to-br from-slate-700 via-ink to-forest">
-<img src="profile.jpg" alt="Portrait of Mohit Saxena" class="h-full w-full object-cover" onerror="this.style.display='none'; document.getElementById('photoFallback').classList.remove('hidden');">
-<div id="photoFallback" class="absolute inset-0 hidden flex-col items-center justify-center p-8 text-center">
-<div class="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-lime/40 bg-lime/10 font-display text-4xl font-extrabold text-lime">MS</div>
-<p class="text-xl font-bold">Your portrait goes here</p>
-<p class="mt-2 max-w-xs text-sm leading-6 text-white/55">Add your photo as <span class="font-mono text-lime">profile.jpg</span> beside this HTML file.</p>
-</div>
-<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent p-6 pt-28"><p class="font-mono text-[10px] tracking-[.25em] text-lime">CURIOUS MIND · BUILDER'S MINDSET</p><p class="mt-2 font-display text-2xl font-extrabold">Understand it.<br>Build it. Improve it.</p></div>
-</div>
-<div class="relative flex items-center justify-between px-3 py-4"><span class="text-xs text-white/55">New Delhi, India</span><span class="font-mono text-xs text-lime">OPEN TO GOOD PROBLEMS ↗</span></div>
-</div>
-<div class="floaty absolute -left-5 top-12 hidden rounded-2xl border border-ink/5 bg-white px-4 py-3 shadow-soft sm:block"><p class="font-mono text-[9px] tracking-widest text-ink/40">MY APPROACH</p><p class="mt-1 text-sm font-bold text-forest">Problem first.</p></div>
-<div class="floaty absolute -right-4 bottom-24 hidden rounded-2xl bg-lime px-4 py-3 text-ink shadow-soft sm:block" style="animation-delay:-2.5s"><p class="font-mono text-[9px] tracking-widest text-ink/55">CURRENT INTEREST</p><p class="mt-1 text-sm font-extrabold">Applied AI + FDE</p></div>
-</div>
-</div>
-</section>
+  <main>
+    <!-- HERO -->
+    <section id="home" class="relative overflow-hidden px-5 pb-16 pt-16 lg:px-8 lg:pb-24 lg:pt-24">
+      <div class="blob pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full bg-lilac/70 blur-3xl"></div>
+      <div class="blob pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-lime/40 blur-3xl"
+        style="animation-delay:-6s"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.12fr_.88fr] hero-grid">
+        <div>
+          <div
+            class="rise mb-7 inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/70 px-4 py-2 text-xs font-semibold text-forest shadow-sm">
+            <span class="relative h-2 w-2 rounded-full bg-forest dot"></span> ASSOCIATE CONSULTANT · SAKSOFT · INDIA
+          </div>
+          <p class="rise font-mono text-xs uppercase tracking-[.22em] text-forest" style="--d:.1s">AI • Product •
+            Engineering</p>
+          <h1
+            class="rise mt-5 font-display text-5xl font-extrabold leading-[1.02] tracking-[-.05em] sm:text-6xl lg:text-7xl"
+            style="--d:.2s">Mohit<br><span class="hl text-forest">Saxena.</span></h1>
+          <h2 class="rise mt-7 max-w-2xl text-2xl font-bold leading-snug tracking-tight sm:text-3xl" style="--d:.35s">I
+            build <span id="rot" class="text-forest">AI agents</span><span class="caret"></span> that solve real
+            workflow problems.</h2>
+          <p class="rise mt-5 max-w-2xl text-base leading-8 text-ink/65 sm:text-lg" style="--d:.5s">I work across AI
+            engineering, agentic workflows, product development and enterprise integrations. I connect LLMs to the tools
+            teams already use, add human review where it matters, and turn ideas into solutions that help people do
+            better work.</p>
+          <div class="rise mt-8 flex flex-wrap gap-3" style="--d:.65s">
+            <a href="#projects"
+              class="btn rounded-full bg-forest px-6 py-3 text-sm font-bold text-white shadow-soft hover:bg-ink">See my
+              AI projects ↗</a>
+            <a href="resume.pdf" download
+              class="btn rounded-full border border-ink/20 bg-white/60 px-6 py-3 text-sm font-bold hover:border-forest hover:text-forest">Download
+              résumé ↓</a>
+          </div>
+        </div>
+        <div class="rise relative mx-auto w-full max-w-lg" style="--d:.4s">
+          <div id="tilt" class="relative overflow-hidden rounded-[2rem] bg-ink p-3 text-white shadow-2xl">
+            <div class="blob absolute -right-20 -top-20 h-64 w-64 rounded-full bg-forest blur-3xl"></div>
+            <div
+              class="relative aspect-[4/4.5] overflow-hidden rounded-[1.45rem] bg-gradient-to-br from-slate-700 via-ink to-forest">
+              <img src="profile.jpg" alt="Portrait of Mohit Saxena" class="h-full w-full object-cover"
+                onerror="this.style.display='none'; document.getElementById('photoFallback').classList.remove('hidden');">
+              <div id="photoFallback"
+                class="absolute inset-0 hidden flex-col items-center justify-center p-8 text-center">
+                <div
+                  class="mb-5 flex h-28 w-28 items-center justify-center rounded-full border border-lime/40 bg-lime/10 font-display text-4xl font-extrabold text-lime">
+                  MS</div>
+                <p class="text-xl font-bold">Your portrait goes here</p>
+                <p class="mt-2 max-w-xs text-sm leading-6 text-white/55">Add your photo as <span
+                    class="font-mono text-lime">profile.jpg</span> beside this HTML file.</p>
+              </div>
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/70 to-transparent p-6 pt-28">
+                <p class="font-mono text-[10px] tracking-[.25em] text-lime">CURIOUS MIND · BUILDER'S MINDSET</p>
+                <p class="mt-2 font-display text-2xl font-extrabold">Understand it.<br>Build it. Improve it.</p>
+              </div>
+            </div>
+            <div class="relative flex items-center justify-between px-3 py-4"><span class="text-xs text-white/55">New
+                Delhi, India</span><span class="font-mono text-xs text-lime">OPEN TO GOOD PROBLEMS ↗</span></div>
+          </div>
+          <div
+            class="floaty absolute -left-5 top-12 hidden rounded-2xl border border-ink/5 bg-white px-4 py-3 shadow-soft sm:block">
+            <p class="font-mono text-[9px] tracking-widest text-ink/40">MY APPROACH</p>
+            <p class="mt-1 text-sm font-bold text-forest">Problem first.</p>
+          </div>
+          <div
+            class="floaty absolute -right-4 bottom-24 hidden rounded-2xl bg-lime px-4 py-3 text-ink shadow-soft sm:block"
+            style="animation-delay:-2.5s">
+            <p class="font-mono text-[9px] tracking-widest text-ink/55">CURRENT INTEREST</p>
+            <p class="mt-1 text-sm font-extrabold">Applied AI + FDE</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<!-- MARQUEE -->
-<section class="overflow-hidden border-y border-ink/10 bg-white/60 py-4" aria-hidden="true"><div class="track font-mono text-xs font-medium tracking-[.18em] text-ink/50" id="track"></div></section>
+    <!-- MARQUEE -->
+    <section class="overflow-hidden border-y border-ink/10 bg-white/60 py-4" aria-hidden="true">
+      <div class="track font-mono text-xs font-medium tracking-[.18em] text-ink/50" id="track"></div>
+    </section>
 
-<!-- IMPACT STRIP -->
-<section class="bg-forest text-white">
-<div class="mx-auto grid max-w-7xl grid-cols-2 gap-7 px-5 py-10 sm:grid-cols-4 lg:px-8">
-<div><p class="font-display text-4xl font-extrabold"><span data-count="3">3</span></p><p class="mt-1 max-w-40 text-xs leading-5 text-white/65">Custom Claude Skills for test generation, business analysis and presentations</p></div>
-<div><p class="font-display text-4xl font-extrabold">2 weeks <span class="text-lime">→</span> hours</p><p class="mt-1 text-xs leading-5 text-white/65">Reported QA workflow time reduction with an LLM + MCP agent</p></div>
-<div><p class="font-display text-4xl font-extrabold"><span data-count="20" data-suf="+">20+</span></p><p class="mt-1 max-w-40 text-xs leading-5 text-white/65">Enterprise client teams reached through product demos</p></div>
-<div><p class="font-display text-4xl font-extrabold"><span data-count="95" data-suf="%+">95%+</span></p><p class="mt-1 text-xs leading-5 text-white/65">Test coverage maintained</p></div>
-</div>
-</section>
+    <!-- IMPACT STRIP -->
+    <section class="bg-forest text-white">
+      <div class="mx-auto grid max-w-7xl grid-cols-2 gap-7 px-5 py-10 sm:grid-cols-4 lg:px-8">
+        <div>
+          <p class="font-display text-4xl font-extrabold"><span data-count="3">3</span></p>
+          <p class="mt-1 max-w-40 text-xs leading-5 text-white/65">Custom Claude Skills for test generation, business
+            analysis and presentations</p>
+        </div>
+        <div>
+          <p class="font-display text-4xl font-extrabold">2 weeks <span class="text-lime">→</span> hours</p>
+          <p class="mt-1 text-xs leading-5 text-white/65">Reported QA workflow time reduction with an LLM + MCP agent
+          </p>
+        </div>
+        <div>
+          <p class="font-display text-4xl font-extrabold"><span data-count="20" data-suf="+">20+</span></p>
+          <p class="mt-1 max-w-40 text-xs leading-5 text-white/65">Enterprise client teams reached through product demos
+          </p>
+        </div>
+        <div>
+          <p class="font-display text-4xl font-extrabold"><span data-count="95" data-suf="%+">95%+</span></p>
+          <p class="mt-1 text-xs leading-5 text-white/65">Test coverage maintained</p>
+        </div>
+      </div>
+    </section>
 
-<!-- ABOUT -->
-<section id="about" class="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-<div class="grid gap-10 lg:grid-cols-[.72fr_1.28fr]">
-<div class="reveal"><p class="font-mono text-xs tracking-[.2em] text-forest">01 / ABOUT</p><h2 class="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">More than just<br><span class="hl text-forest">writing code.</span></h2></div>
-<div class="space-y-5 text-base leading-8 text-ink/65">
-<p class="reveal">I'm an Associate Consultant at <strong class="text-ink">Saksoft's Center of Excellence</strong>, where I build AI-powered tools for enterprise quality engineering. I also contribute to an internal AI-driven QA platform that helps enterprise teams turn requirements into structured user stories and test cases.</p>
-<p class="reveal" style="--d:.1s">My focus is on how AI works in practice: how LLM-powered agents reason through tasks, how tools and APIs are connected through MCP, how workflows are orchestrated in n8n, and how human review and reliability fit in. I've applied these ideas through LLM + MCP workflows, n8n automations and custom Claude Skills.</p>
-<p class="reveal" style="--d:.2s">I enjoy working with architects, developers and business stakeholders to understand a problem, shape a solution and improve it through feedback. I'm drawn to applied AI, AI product development, AI solutions engineering and Forward Deployed Engineering — roles where technical execution meets real customer needs.</p>
-<div class="reveal flex flex-wrap gap-2 pt-2" style="--d:.3s"><span class="pill">Claude Skills</span><span class="pill">MCP</span><span class="pill">AI Agents</span><span class="pill">n8n</span><span class="pill">Agentic Workflows</span><span class="pill">Product Delivery</span></div>
-</div>
-</div>
-</section>
+    <!-- ABOUT -->
+    <section id="about" class="mx-auto max-w-7xl px-5 py-24 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-[.72fr_1.28fr]">
+        <div class="reveal">
+          <p class="font-mono text-xs tracking-[.2em] text-forest">01 / ABOUT</p>
+          <h2 class="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">More than
+            just<br><span class="hl text-forest">writing code.</span></h2>
+        </div>
+        <div class="space-y-5 text-base leading-8 text-ink/65">
+          <p class="reveal">I'm an Associate Consultant at <strong class="text-ink">Saksoft's Center of
+              Excellence</strong>, where I build AI-powered tools for enterprise quality engineering. I also contribute
+            to an internal AI-driven QA platform that helps enterprise teams turn requirements into structured user
+            stories and test cases.</p>
+          <p class="reveal" style="--d:.1s">My focus is on how AI works in practice: how LLM-powered agents reason
+            through tasks, how tools and APIs are connected through MCP, how workflows are orchestrated in n8n, and how
+            human review and reliability fit in. I've applied these ideas through LLM + MCP workflows, n8n automations
+            and custom Claude Skills.</p>
+          <p class="reveal" style="--d:.2s">I enjoy working with architects, developers and business stakeholders to
+            understand a problem, shape a solution and improve it through feedback. I'm drawn to applied AI, AI product
+            development, AI solutions engineering and Forward Deployed Engineering — roles where technical execution
+            meets real customer needs.</p>
+          <div class="reveal flex flex-wrap gap-2 pt-2" style="--d:.3s"><span class="pill">Claude Skills</span><span
+              class="pill">MCP</span><span class="pill">AI Agents</span><span class="pill">n8n</span><span
+              class="pill">Agentic Workflows</span><span class="pill">Product Delivery</span></div>
+        </div>
+      </div>
+    </section>
 
-<!-- PROJECTS -->
-<section id="projects" class="bg-[#e9e6de] py-24">
-<div class="mx-auto max-w-7xl px-5 lg:px-8">
-<div class="reveal flex flex-wrap items-end justify-between gap-5"><div><p class="font-mono text-xs tracking-[.2em] text-forest">02 / AI PROJECTS</p><h2 class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Agents, skills and <span class="hl">integrations.</span></h2></div><a href="https://github.com/mohitsaxenaa" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-forest hover:underline">GitHub profile ↗</a></div>
-<p class="reveal mt-5 max-w-2xl text-sm leading-7 text-ink/60">Work from Saksoft is described by what it does. Personal experiments link to GitHub.</p>
-<div class="mt-11 grid gap-5 md:grid-cols-2">
+    <!-- PROJECTS -->
+    <section id="projects" class="bg-[#e9e6de] py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p class="font-mono text-xs tracking-[.2em] text-forest">02 / AI PROJECTS</p>
+            <h2 class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Agents, skills and <span
+                class="hl">integrations.</span></h2>
+          </div><a href="https://github.com/mohitsaxenaa" target="_blank" rel="noopener noreferrer"
+            class="text-sm font-bold text-forest hover:underline">GitHub profile ↗</a>
+        </div>
+        <p class="reveal mt-5 max-w-2xl text-sm leading-7 text-ink/60">Work from Saksoft is described by what it does.
+          Personal experiments link to GitHub.</p>
+        <div class="mt-11 grid gap-5 md:grid-cols-2">
 
-<!-- ENTERPRISE AI CARD — SIMPLIFIED, NO WORKFLOW STEPS -->
-<div class="glow reveal md:col-span-2">
-<article class="spot on-dark rounded-[1.4rem] bg-ink p-7 text-white md:p-9">
-<span class="rounded-full bg-lime/15 px-3 py-1 font-mono text-[10px] tracking-widest text-lime">ENTERPRISE AI · SAKSOFT · CURRENT PROJECT</span>
-<h3 class="mt-6 font-display text-3xl font-extrabold">AI-driven QA platform for enterprise teams</h3>
-<p class="mt-4 max-w-4xl text-sm leading-7 text-white/65">An internal AI platform that helps enterprise QA teams turn business requirements into structured user stories and test cases. It uses an LLM + MCP agent to do the heavy lifting, with human review at key stages. I’ve been working on this platform since December 2024.</p>
-<p class="mt-5 text-xs font-semibold text-lime">CURRENT COMPANY WORK · SAKSOFT · DEC 2024 — PRESENT</p>
-<p class="mt-9 font-mono text-[10px] tracking-widest text-lime">WHAT I DID</p>
-<div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h4 class="text-sm font-bold text-white">API integration</h4><p class="mt-2 text-xs leading-6 text-white/60">Connected the platform's AI workflows with enterprise tools and services through APIs.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h4 class="text-sm font-bold text-white">AI costing</h4><p class="mt-2 text-xs leading-6 text-white/60">Helped plan LLM usage and weigh cost against performance to keep the product viable to run.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h4 class="text-sm font-bold text-white">Product lifecycle</h4><p class="mt-2 text-xs leading-6 text-white/60">Contributed to feature priorities, feedback loops and client demos from discovery to release.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h4 class="text-sm font-bold text-white">Deployment</h4><p class="mt-2 text-xs leading-6 text-white/60">Deployed the product across different environments, including AWS and Azure, using Docker and RBAC.</p></div>
-</div>
-<div class="mt-7 grid gap-4 sm:grid-cols-3">
-<div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="font-mono text-[10px] text-white/40">WORKFLOW TIME</p><p class="mt-2 text-2xl font-extrabold text-lime">2 weeks → hours</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="font-mono text-[10px] text-white/40">TEST COVERAGE</p><p class="mt-2 text-2xl font-extrabold text-lime">95%+</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-4"><p class="font-mono text-[10px] text-white/40">CLIENT REACH</p><p class="mt-2 text-2xl font-extrabold text-lime">20+ teams</p></div>
-</div>
-<p class="mt-6 text-xs text-white/40">LLMs · MCP · API integration · React · Node.js · Docker · AWS · Azure</p>
-</article>
-</div>
+          <!-- ENTERPRISE AI CARD -->
+          <div class="glow reveal md:col-span-2">
+            <article class="spot on-dark rounded-[1.4rem] bg-ink p-7 text-white md:p-9">
+              <span class="rounded-full bg-lime/15 px-3 py-1 font-mono text-[10px] tracking-widest text-lime">ENTERPRISE
+                AI · SAKSOFT · CURRENT PROJECT</span>
+              <h3 class="mt-6 font-display text-3xl font-extrabold">AI-driven QA platform for enterprise teams</h3>
+              <p class="mt-4 max-w-4xl text-sm leading-7 text-white/65">An internal AI platform that helps enterprise QA
+                teams turn business requirements into structured user stories and test cases. It uses an LLM + MCP agent
+                to do the heavy lifting, with human review at key stages. I’ve been working on this platform since
+                December 2024.</p>
+              <p class="mt-5 text-xs font-semibold text-lime">CURRENT COMPANY WORK · SAKSOFT · DEC 2024 — PRESENT</p>
+              <p class="mt-9 font-mono text-[10px] tracking-widest text-lime">WHAT I DID</p>
+              <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <h4 class="text-sm font-bold text-white">API integration</h4>
+                  <p class="mt-2 text-xs leading-6 text-white/60">Connected the platform's AI workflows with enterprise
+                    tools and services through APIs.</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <h4 class="text-sm font-bold text-white">AI costing</h4>
+                  <p class="mt-2 text-xs leading-6 text-white/60">Helped plan LLM usage and weigh cost against
+                    performance to keep the product viable to run.</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <h4 class="text-sm font-bold text-white">Product lifecycle</h4>
+                  <p class="mt-2 text-xs leading-6 text-white/60">Contributed to feature priorities, feedback loops and
+                    client demos from discovery to release.</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+                  <h4 class="text-sm font-bold text-white">Deployment</h4>
+                  <p class="mt-2 text-xs leading-6 text-white/60">Deployed the product across different environments,
+                    including AWS and Azure, using Docker and RBAC.</p>
+                </div>
+              </div>
+              <div class="mt-7 grid gap-4 sm:grid-cols-3">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <p class="font-mono text-[10px] text-white/40">WORKFLOW TIME</p>
+                  <p class="mt-2 text-2xl font-extrabold text-lime stat-arrow">2 weeks → hours</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <p class="font-mono text-[10px] text-white/40">TEST COVERAGE</p>
+                  <p class="mt-2 text-2xl font-extrabold text-lime">95%+</p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <p class="font-mono text-[10px] text-white/40">CLIENT REACH</p>
+                  <p class="mt-2 text-2xl font-extrabold text-lime">20+ teams</p>
+                </div>
+              </div>
+              <p class="mt-6 text-xs text-white/40">LLMs · MCP · API integration · React · Node.js · Docker · AWS ·
+                Azure</p>
+            </article>
+          </div>
 
-<article class="card spot reveal">
-<span class="rounded-full bg-lime px-3 py-1 font-mono text-[10px] tracking-widest text-ink">MCP INTEGRATION · SAKSOFT</span>
-<h3 class="mt-6 text-2xl font-extrabold">MCP + n8n connector for Zephyr</h3>
-<p class="mt-3 text-sm leading-7 text-ink/60">n8n workflows that connect MCP agents to Zephyr, so saved test data and ticket information can be retrieved on demand. I extended it with a conversational LLM interface, so teams can ask questions in plain language instead of searching through the tool.</p>
-<p class="mt-5 text-xs font-semibold text-forest">MCP · n8n · ZEPHYR · API INTEGRATION</p>
-</article>
+          <article class="card spot reveal">
+            <span class="rounded-full bg-lime px-3 py-1 font-mono text-[10px] tracking-widest text-ink">MCP INTEGRATION
+              · SAKSOFT</span>
+            <h3 class="mt-6 text-2xl font-extrabold">MCP + n8n connector for Zephyr</h3>
+            <p class="mt-3 text-sm leading-7 text-ink/60">n8n workflows that connect MCP agents to Zephyr, so saved test
+              data and ticket information can be retrieved on demand. I extended it with a conversational LLM interface,
+              so teams can ask questions in plain language instead of searching through the tool.</p>
+            <p class="mt-5 text-xs font-semibold text-forest">MCP · n8n · ZEPHYR · API INTEGRATION</p>
+          </article>
 
-<article class="card spot reveal" style="--d:.1s">
-<span class="rounded-full bg-lime px-3 py-1 font-mono text-[10px] tracking-widest text-ink">AI AUTOMATION · SAKSOFT</span>
-<h3 class="mt-6 text-2xl font-extrabold">Claude Skills collection</h3>
-<p class="mt-3 text-sm leading-7 text-ink/60">Three custom Claude Skills that make recurring team tasks repeatable. Each one packages instructions, structure and standards so the output is consistent from person to person.</p>
-<ul class="bul mt-4 space-y-2 text-sm leading-6 text-ink/65">
-<li><strong class="text-ink">Test Generator:</strong> structures test cases from requirements.</li>
-<li><strong class="text-ink">BA Agent:</strong> analyses documents and shapes user stories and business approaches.</li>
-<li><strong class="text-ink">PPT Creator:</strong> builds presentations in a standard house format.</li>
-</ul>
-<p class="mt-5 text-xs font-semibold text-forest">CLAUDE SKILLS · PROMPT DESIGN · DOCUMENT WORKFLOWS</p>
-</article>
+          <article class="card spot reveal" style="--d:.1s">
+            <span class="rounded-full bg-lime px-3 py-1 font-mono text-[10px] tracking-widest text-ink">AI AUTOMATION ·
+              SAKSOFT</span>
+            <h3 class="mt-6 text-2xl font-extrabold">Claude Skills collection</h3>
+            <p class="mt-3 text-sm leading-7 text-ink/60">Three custom Claude Skills that make recurring team tasks
+              repeatable. Each one packages instructions, structure and standards so the output is consistent from
+              person to person.</p>
+            <ul class="bul mt-4 space-y-2 text-sm leading-6 text-ink/65">
+              <li><strong class="text-ink">Test Generator:</strong> structures test cases from requirements.</li>
+              <li><strong class="text-ink">BA Agent:</strong> analyses documents and shapes user stories and business
+                approaches.</li>
+              <li><strong class="text-ink">PPT Creator:</strong> builds presentations in a standard house format.</li>
+            </ul>
+            <p class="mt-5 text-xs font-semibold text-forest">CLAUDE SKILLS · PROMPT DESIGN · DOCUMENT WORKFLOWS</p>
+          </article>
 
-<article class="card spot reveal">
-<span class="rounded-full bg-lilac px-3 py-1 font-mono text-[10px] tracking-widest text-ink">AI AGENT · GITHUB</span>
-<h3 class="mt-6 text-2xl font-extrabold">Commit Analyzer</h3>
-<p class="mt-3 text-sm leading-7 text-ink/60">An AI-agent experiment that analyses Git commits and turns code-change context into useful summaries and insights, to make code review faster.</p>
-<p class="mt-5 text-xs font-semibold text-forest">AI AGENTS · GIT WORKFLOWS · DEVELOPER PRODUCTIVITY</p>
-<a href="https://github.com/mohitsaxenaa" target="_blank" rel="noopener noreferrer" class="lnk">Find it on GitHub ↗</a>
-</article>
+          <article class="card spot reveal">
+            <span class="rounded-full bg-lilac px-3 py-1 font-mono text-[10px] tracking-widest text-ink">AI AGENT ·
+              GITHUB</span>
+            <h3 class="mt-6 text-2xl font-extrabold">Commit Analyzer</h3>
+            <p class="mt-3 text-sm leading-7 text-ink/60">An AI-agent experiment that analyses Git commits and turns
+              code-change context into useful summaries and insights, to make code review faster.</p>
+            <p class="mt-5 text-xs font-semibold text-forest">AI AGENTS · GIT WORKFLOWS · DEVELOPER PRODUCTIVITY</p>
+            <a href="https://github.com/mohitsaxenaa" target="_blank" rel="noopener noreferrer" class="lnk">Find it on
+              GitHub ↗</a>
+          </article>
 
-<article class="card spot reveal" style="--d:.1s">
-<span class="rounded-full bg-lilac px-3 py-1 font-mono text-[10px] tracking-widest text-ink">AI AGENT · GITHUB</span>
-<h3 class="mt-6 text-2xl font-extrabold">User Story Creation Agent</h3>
-<p class="mt-3 text-sm leading-7 text-ink/60">An agent that converts unstructured requirements into clear user stories, bridging business conversations and delivery teams.</p>
-<p class="mt-5 text-xs font-semibold text-forest">REQUIREMENTS · AI AUTOMATION · PRODUCT WORKFLOWS</p>
-<a href="https://github.com/mohitsaxenaa" target="_blank" rel="noopener noreferrer" class="lnk">Find it on GitHub ↗</a>
-</article>
+          <article class="card spot reveal" style="--d:.1s">
+            <span class="rounded-full bg-lilac px-3 py-1 font-mono text-[10px] tracking-widest text-ink">AI AGENT ·
+              GITHUB</span>
+            <h3 class="mt-6 text-2xl font-extrabold">User Story Creation Agent</h3>
+            <p class="mt-3 text-sm leading-7 text-ink/60">An agent that converts unstructured requirements into clear
+              user stories, bridging business conversations and delivery teams.</p>
+            <p class="mt-5 text-xs font-semibold text-forest">REQUIREMENTS · AI AUTOMATION · PRODUCT WORKFLOWS</p>
+            <a href="https://github.com/mohitsaxenaa" target="_blank" rel="noopener noreferrer" class="lnk">Find it on
+              GitHub ↗</a>
+          </article>
 
-<article class="card spot reveal md:col-span-2">
-<span class="rounded-full bg-white px-3 py-1 font-mono text-[10px] tracking-widest text-ink ring-1 ring-ink/10">FREELANCE WEB PROJECT</span>
-<h3 class="mt-6 text-2xl font-extrabold">S &amp; S Legal Partners website</h3>
-<p class="mt-3 max-w-3xl text-sm leading-7 text-ink/60">Planned and built a law firm website with a small team: UI/UX planning, client discussions and frontend implementation in HTML, CSS and JavaScript.</p>
-<a href="https://sslegalpartners.com/" target="_blank" rel="noopener noreferrer" class="lnk">Visit website ↗</a>
-</article>
-</div>
-</div>
-</section>
+          <!-- ASTROLOGY RAG APPLICATION CARD (Vedic background) -->
+          <article class="card spot reveal relative overflow-hidden"
+            style="background: radial-gradient(circle at 85% 12%, rgba(201,240,107,.22), transparent 38%), radial-gradient(circle at 12% 92%, rgba(220,213,255,.55), transparent 42%), linear-gradient(135deg, #faf6ec 0%, #f4efe0 55%, #efe9d8 100%); border-color: rgba(23,75,59,.18);">
 
-<!-- EXPERIENCE -->
-<section id="experience" class="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-<div class="reveal flex flex-wrap items-end justify-between gap-5"><div><p class="font-mono text-xs tracking-[.2em] text-forest">03 / EXPERIENCE</p><h2 class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Work that <span class="hl">shaped me.</span></h2></div><p class="max-w-md text-sm leading-6 text-ink/55">AI-enabled engineering, product delivery, quality and collaborative web development.</p></div>
-<div class="mt-12 space-y-5">
-<article class="exp reveal grid gap-6 md:grid-cols-[210px_1fr]">
-<div><p class="font-mono text-[10px] tracking-widest text-forest">DEC 2024 — PRESENT</p><h3 class="mt-3 text-xl font-extrabold">Saksoft</h3><p class="mt-1 text-sm text-ink/60">Associate Consultant</p><p class="mt-2 text-xs text-ink/40">Center of Excellence · Noida</p></div>
-<div><h4 class="text-lg font-bold">Building AI agents, MCP integrations and Claude Skills for enterprise quality engineering.</h4>
-<ul class="bul mt-4 space-y-3 text-sm leading-7 text-ink/65">
-<li>Designed and delivered an LLM + MCP agent workflow with human-in-the-loop review that turns requirements into structured user stories and generated test cases.</li>
-<li>Helped reduce a QA process from around two weeks to hours while maintaining 95%+ test coverage.</li>
-<li>Built n8n workflows connecting MCP agents with Zephyr to retrieve saved test data and surface ticket information, then added a conversational LLM interface.</li>
-<li>Created three Claude Skills (Test Generator, BA Agent and PPT Creator) to support test generation, business analysis and presentation workflows.</li>
-<li>Contribute to an internal AI-driven QA platform for enterprise teams: API integrations, AI costing and cost-performance trade-offs, product lifecycle and feature priorities, client demos, and deployment across AWS and Azure environments.</li>
-<li>Work across React/Vite, Node.js APIs, Docker, AWS/Azure infrastructure and RBAC, alongside AI team members and experienced QA architects.</li>
-<li>Take part in discovery conversations, client demos, feedback loops and feature refinement with technical and business stakeholders.</li>
-</ul>
-<div class="mt-5 flex flex-wrap gap-2 text-[11px] font-semibold text-ink/55"><span class="tag">LLMs + MCP</span><span class="tag">Claude Skills</span><span class="tag">n8n</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Docker</span><span class="tag">AWS / Azure</span></div>
-</div>
-</article>
-<article class="exp reveal grid gap-6 md:grid-cols-[210px_1fr]">
-<div><p class="font-mono text-[10px] tracking-widest text-forest">FEB 2024 — DEC 2024</p><h3 class="mt-3 text-xl font-extrabold">360Logica</h3><p class="mt-1 text-sm text-ink/60">QA Trainee</p><p class="mt-2 text-xs text-ink/40">Noida, India</p></div>
-<div><h4 class="text-lg font-bold">Building a foundation in software quality and delivery.</h4><ul class="bul mt-4 space-y-3 text-sm leading-7 text-ink/65"><li>Performed functional and API testing on an AI-based product, validating features against requirements and identifying defects.</li><li>Worked with Agile workflows, testing methodologies and Jira-based task and defect tracking.</li><li>Collaborated with developers and stakeholders, developing a user-focused approach to product quality.</li></ul></div>
-</article>
-<article class="exp reveal grid gap-6 md:grid-cols-[210px_1fr]">
-<div><p class="font-mono text-[10px] tracking-widest text-forest">FREELANCE PROJECT</p><h3 class="mt-3 text-xl font-extrabold">S &amp; S Legal Partners</h3><p class="mt-1 text-sm text-ink/60">Web Development</p><p class="mt-2 text-xs text-ink/40">Delhi, India</p></div>
-<div><h4 class="text-lg font-bold">A collaborative website project for a law firm.</h4><p class="mt-4 text-sm leading-7 text-ink/65">Worked with a small team to plan and build a website for S &amp; S Legal Partners and Associates. Contributed to UI/UX planning and frontend implementation, took part in client discussions to understand requirements, and delivered through regular project meetings using HTML, CSS, JavaScript and Git/GitHub.</p><a href="https://sslegalpartners.com/" target="_blank" rel="noopener noreferrer" class="lnk">Visit live website ↗</a></div>
-</article>
-</div>
-<div class="reveal mt-6 rounded-3xl bg-ink p-7 text-white md:p-8"><p class="font-mono text-[10px] tracking-[.2em] text-lime">LEADERSHIP · DELHI TECHNICAL CAMPUS</p><h3 class="mt-3 text-xl font-extrabold">President &amp; Vice President — Cultural Societies</h3><p class="mt-3 max-w-4xl text-sm leading-7 text-white/65">Vice President from December 2021 to November 2022 and President from December 2022 to December 2024. Coordinated multiple cultural societies, organised events and supported teams. These roles strengthened my communication, planning, ownership and leadership skills.</p></div>
-</section>
+            <!-- Vedic decorative layer (behind text) -->
+            <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+              <!-- faint zodiac wheel / sun rays in top-right -->
+              <svg class="absolute -right-10 -top-10 h-56 w-56 opacity-[.10]" viewBox="0 0 200 200" fill="none"
+                stroke="#174b3b" stroke-width="1.2">
+                <circle cx="100" cy="100" r="86" />
+                <circle cx="100" cy="100" r="62" />
+                <circle cx="100" cy="100" r="38" />
+                <g>
+                  <line x1="100" y1="14" x2="100" y2="186" />
+                  <line x1="14" y1="100" x2="186" y2="100" />
+                  <line x1="39" y1="39" x2="161" y2="161" />
+                  <line x1="161" y1="39" x2="39" y2="161" />
+                  <line x1="100" y1="38" x2="100" y2="14" />
+                  <line x1="100" y1="162" x2="100" y2="186" />
+                  <line x1="38" y1="100" x2="14" y2="100" />
+                  <line x1="162" y1="100" x2="186" y2="100" />
+                </g>
+                <g stroke-width="1">
+                  <line x1="70" y1="26" x2="76" y2="38" />
+                  <line x1="130" y1="26" x2="124" y2="38" />
+                  <line x1="70" y1="174" x2="76" y2="162" />
+                  <line x1="130" y1="174" x2="124" y2="162" />
+                  <line x1="26" y1="70" x2="38" y2="76" />
+                  <line x1="26" y1="130" x2="38" y2="124" />
+                  <line x1="174" y1="70" x2="162" y2="76" />
+                  <line x1="174" y1="130" x2="162" y2="124" />
+                </g>
+              </svg>
 
-<!-- TOOLKIT -->
-<section id="toolkit" class="bg-ink py-24 text-white">
-<div class="mx-auto max-w-7xl px-5 lg:px-8">
-<div class="reveal"><p class="font-mono text-xs tracking-[.2em] text-lime">04 / TOOLKIT & APPROACH</p><h2 class="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Understanding the system, not just the tool.</h2><p class="mt-5 max-w-2xl text-sm leading-7 text-white/55">I enjoy learning how the pieces of an AI product work together: models, prompts, tools, APIs, orchestration, data, human review and product experience.</p></div>
-<div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-<div class="dk spot reveal"><p class="font-mono text-xs text-lime">01 / AI ENGINEERING</p><h3 class="mt-4 text-lg font-extrabold">Agents &amp; LLM systems</h3><p class="mt-3 text-sm leading-7 text-white/55">LLM workflows, agent concepts, MCP, tool integrations, human-in-the-loop patterns, prompt and workflow design, RAG prototyping, Ollama and Hugging Face.</p></div>
-<div class="dk spot reveal" style="--d:.08s"><p class="font-mono text-xs text-lime">02 / AUTOMATION</p><h3 class="mt-4 text-lg font-extrabold">Skills &amp; connected workflows</h3><p class="mt-3 text-sm leading-7 text-white/55">Custom Claude Skills, n8n workflow automation, API connections, enterprise tool integrations and Zephyr workflows.</p></div>
-<div class="dk spot reveal" style="--d:.16s"><p class="font-mono text-xs text-lime">03 / DEVELOPMENT</p><h3 class="mt-4 text-lg font-extrabold">Web &amp; APIs</h3><p class="mt-3 text-sm leading-7 text-white/55">JavaScript, React, Vite, Node.js, REST APIs, HTML, CSS, Tailwind, SQL, Git/GitHub and Python fundamentals.</p></div>
-<div class="dk spot reveal" style="--d:.24s"><p class="font-mono text-xs text-lime">04 / PRODUCT & QUALITY</p><h3 class="mt-4 text-lg font-extrabold">Delivery mindset</h3><p class="mt-3 text-sm leading-7 text-white/55">Feature prioritisation, discovery, user stories, client demos, feedback loops, QA strategy, API/functional testing, Jira and Agile/Scrum.</p></div>
-</div>
-<div class="reveal mt-7 rounded-2xl border border-white/10 bg-white/[.04] p-5 text-xs leading-6 text-white/40">Additional exposure: Docker, Docker Compose, Linux/Ubuntu, AWS, Azure, RBAC, monitoring, patch management and VAPT resolution. Python is at fundamentals level; RAG experience includes prototyping.</div>
-</div>
-</section>
+              <!-- OM symbol, bottom-left, faint -->
+              <svg class="absolute -left-6 bottom-2 h-40 w-40 opacity-[.08]" viewBox="0 0 100 100" fill="none"
+                stroke="#174b3b" stroke-width="2.4" stroke-linecap="round">
+                <path d="M30 40c0-8 8-14 16-12s10 12 4 18c-5 5-14 4-18 10-3 5 1 11 7 11 8 0 12-8 12-15" />
+                <path d="M62 52c4-2 8-1 10 2" />
+                <circle cx="74" cy="43" r="2.2" fill="#174b3b" stroke="none" />
+                <path d="M20 74c8-6 18-6 26 0 8 6 18 6 26 0" stroke-width="1.8" opacity=".8" />
+              </svg>
 
-<!-- BEYOND WORK -->
-<section id="beyond" class="mx-auto max-w-7xl px-5 py-24 lg:px-8">
-<div class="reveal"><p class="font-mono text-xs tracking-[.2em] text-forest">05 / BEYOND WORK</p><h2 class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Always learning. <span class="hl">Always moving.</span></h2></div>
-<div class="mt-11 grid gap-5 lg:grid-cols-2">
-<article class="card spot reveal"><p class="font-mono text-[10px] tracking-widest text-forest">100 DAYS OF CODE</p><h3 class="mt-4 text-2xl font-extrabold">Small steps, consistent progress.</h3><p class="mt-4 text-sm leading-7 text-ink/60">I took part in the 100 Days of Code challenge on LinkedIn to build consistency and strengthen my foundations in web development and data structures &amp; algorithms. It taught me to practise regularly, learn in public and see how steady effort compounds.</p><div class="mt-5 flex flex-wrap gap-2"><span class="pill">Web Development</span><span class="pill">DSA</span><span class="pill">Consistency</span></div></article>
-<article class="card reveal" style="--d:.1s;background:rgba(220,213,255,.6)"><p class="font-mono text-[10px] tracking-widest text-ink/55">A PERSONAL RESET</p><h3 class="mt-4 text-2xl font-extrabold">Football is my kind of downtime. <span class="inline-block hover:animate-bounce">⚽</span></h3><p class="mt-4 text-sm leading-7 text-ink/65">Outside technology, I love playing football. It helps me reset, stay active and enjoy the energy of working with a team. The teamwork, communication and quick decisions on the field are qualities I value beyond the game too.</p><div class="mt-6 flex items-center gap-3"><span class="floaty text-3xl">⚽</span><span class="text-xs font-semibold uppercase tracking-widest text-ink/55">Teamwork · Energy · Game on</span></div></article>
-</div>
-<article class="reveal mt-6 overflow-hidden rounded-3xl bg-forest text-white">
-<div class="grid gap-8 p-7 md:grid-cols-[1fr_.9fr] md:p-9">
-<div><p class="font-mono text-[10px] tracking-widest text-lime">INDIA AI IMPACT SUMMIT 2026</p><h3 class="mt-4 font-display text-3xl font-extrabold">AI should create impact, not just attention.</h3><p class="mt-4 text-sm leading-7 text-white/70">Attending the India AI Impact Summit 2026 was an inspiring chance to hear discussions on data centres, education and the mindset needed to use AI well. I came away thinking that AI should not be adopted simply because it is trending; its real value comes from solving meaningful problems. I also heard perspectives from leaders including Sridhar Vembu, Demis Hassabis, Jay Chaudhry, Ankush Sabharwal, John Fanelli and Ashwini Vaishnaw.</p></div>
-<div class="grid grid-cols-2 gap-3">
-<div class="flex min-h-44 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-ink/20"><img src="ai-summit-1.jpg" alt="India AI Impact Summit photograph" class="h-full min-h-44 w-full object-cover transition duration-500 hover:scale-110" onerror="this.parentElement.remove()"></div>
-<div class="mt-8 flex min-h-44 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-ink/20"><img src="ai-summit-2.jpg" alt="India AI Impact Summit photograph" class="h-full min-h-44 w-full object-cover transition duration-500 hover:scale-110" onerror="this.parentElement.remove()"></div>
-</div>
-</div>
-</article>
-</section>
+              <!-- tiny star sparkles -->
+              <svg class="absolute right-1/3 bottom-6 h-16 w-16 opacity-[.14]" viewBox="0 0 40 40" fill="#174b3b">
+                <path d="M20 2l2.6 11.4L34 16l-11.4 2.6L20 30l-2.6-11.4L6 16l11.4-2.6z" />
+              </svg>
 
-<!-- EDUCATION -->
-<section class="border-y border-ink/10 bg-[#e9e6de] py-16">
-<div class="reveal mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-[.7fr_1.3fr] lg:px-8">
-<div><p class="font-mono text-xs tracking-[.2em] text-forest">06 / EDUCATION</p><h2 class="mt-3 font-display text-3xl font-extrabold">My foundation.</h2></div>
-<div class="flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-white p-6 shadow-card"><div><p class="font-mono text-[10px] tracking-widest text-forest">2020 — 2024</p><h3 class="mt-2 text-xl font-extrabold">Delhi Technical Campus</h3><p class="mt-1 text-sm text-ink/55">B.Tech · Computer Science</p></div><p class="font-display text-4xl font-extrabold text-forest"><span data-count="8.9" data-dec="1">8.9</span> <span class="text-xs font-semibold text-ink/45">CGPA</span></p></div>
-</div>
-</section>
+              <!-- faint constellation dots -->
+              <svg class="absolute left-1/2 top-3 h-20 w-40 opacity-[.16]" viewBox="0 0 160 80" fill="#174b3b">
+                <circle cx="12" cy="18" r="1.8" />
+                <circle cx="46" cy="8" r="1.2" />
+                <circle cx="72" cy="26" r="1.6" />
+                <circle cx="104" cy="14" r="1.1" />
+                <circle cx="132" cy="30" r="1.8" />
+                <circle cx="150" cy="10" r="1.2" />
+                <path d="M12 18 L46 8 L72 26 L104 14 L132 30" stroke="#174b3b" stroke-width=".8" fill="none"
+                  opacity=".5" />
+              </svg>
+            </div>
 
-<!-- CONTACT -->
-<section id="contact" class="relative overflow-hidden bg-paper px-5 py-24 lg:px-8">
-<div class="blob pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-lilac blur-3xl"></div>
-<div class="relative mx-auto max-w-7xl"><div class="reveal relative overflow-hidden rounded-[2rem] bg-ink p-8 text-white shadow-soft md:p-14">
-<div class="blob pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-forest/60 blur-3xl"></div>
-<div class="relative">
-<p class="font-mono text-xs tracking-[.2em] text-lime">07 / LET'S CONNECT</p>
-<h2 class="mt-5 max-w-3xl font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Let's build something useful.</h2>
-<p class="mt-6 max-w-2xl text-base leading-8 text-white/60">I'm always interested in connecting with people building thoughtful products, exploring applied AI or solving challenging customer problems. If my experience could be relevant to your team, I'd be glad to talk.</p>
-<div class="mt-8 flex flex-wrap gap-3"><a href="mailto:mohitsax27@gmail.com" class="btn rounded-full bg-lime px-6 py-3 text-sm font-extrabold text-ink">Email me ↗</a><a href="https://www.linkedin.com/in/mohitsaxenaa/" target="_blank" rel="noopener noreferrer" class="btn rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white hover:border-lime hover:text-lime">Connect on LinkedIn ↗</a></div>
-<div class="mt-12 border-t border-white/10 pt-7"><p class="mb-4 font-mono text-[10px] tracking-[.2em] text-white/35">FIND ME ONLINE</p><div class="flex flex-wrap gap-x-7 gap-y-4 text-xs font-bold tracking-widest"><a class="text-white/65 transition hover:text-lime" href="https://www.linkedin.com/in/mohitsaxenaa/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a class="text-white/65 transition hover:text-lime" href="https://twitter.com/mohitsaxenaa" target="_blank" rel="noopener noreferrer">TWITTER / X ↗</a><a class="text-white/65 transition hover:text-lime" href="https://github.com/mohitsaxenaa" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="text-white/65 transition hover:text-lime" href="https://wa.me/8448122704" target="_blank" rel="noopener noreferrer">WHATSAPP ↗</a><a class="text-white/65 transition hover:text-lime" href="mailto:mohitsax27@gmail.com">EMAIL ↗</a></div></div>
-</div>
-</div></div>
-</section>
-</main>
+            <!-- soft inner glow ring -->
+            <div class="pointer-events-none absolute inset-0 z-0 rounded-[1.5rem]"
+              style="box-shadow: inset 0 0 60px rgba(201,240,107,.18);"></div>
 
-<footer class="bg-paper px-5 py-7 text-xs text-ink/45 lg:px-8"><div class="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><p>© <span id="year"></span> Mohit Saxena. Made with curiosity and care.</p><a href="#home" class="font-semibold text-forest hover:underline">Back to top ↑</a></div></footer>
-<a id="toTop" href="#home" aria-label="Back to top" class="fixed bottom-6 right-6 z-50 flex h-11 w-11 translate-y-20 items-center justify-center rounded-full bg-forest text-white opacity-0 shadow-soft transition duration-300 hover:bg-ink">↑</a>
+            <!-- Card content (above the background) -->
+            <div class="relative z-10">
+              <span
+                class="rounded-full bg-forest/10 px-3 py-1 font-mono text-[10px] tracking-widest text-forest ring-1 ring-forest/20">RAG
+                · AI APPLICATION · GITHUB</span>
+              <h3 class="mt-6 text-2xl font-extrabold">Astrology RAG application</h3>
+              <p class="mt-3 text-sm leading-7 text-ink/60">A personal RAG-powered astrology app that answers questions
+                based on my own kundli (birth chart). It combines retrieval-augmented generation with custom prompts and
+                kundli-based calculations, so responses are grounded in real chart data rather than generic text.</p>
+              <ul class="bul mt-4 space-y-2 text-sm leading-6 text-ink/65">
+                <li><strong class="text-ink">RAG + LLM:</strong> retrieves relevant chart context before generating an
+                  answer.</li>
+                <li><strong class="text-ink">Prompt design:</strong> custom prompts shaped to interpret kundli
+                  placements.</li>
+                <li><strong class="text-ink">Model evaluation:</strong> ran evals across multiple available LLMs to
+                  compare answer quality.</li>
+                <li><strong class="text-ink">Results:</strong> answers aligned with chart-based calculations and were
+                  correct about 60% of the time.</li>
+              </ul>
+              <p class="mt-5 text-xs font-semibold text-forest">RAG · PROMPT ENGINEERING · LLM EVALS · ASTROLOGY DOMAIN
+              </p>
+              <a href="https://github.com/mohitsaxenaa" target="_blank" rel="noopener noreferrer" class="lnk">Find it on
+                GitHub ↗</a>
+            </div>
+          </article>
 
-<script>
-const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+          <article class="card spot reveal md:col-span-2">
+            <span
+              class="rounded-full bg-white px-3 py-1 font-mono text-[10px] tracking-widest text-ink ring-1 ring-ink/10">FREELANCE
+              WEB PROJECT</span>
+            <h3 class="mt-6 text-2xl font-extrabold">S &amp; S Legal Partners website</h3>
+            <p class="mt-3 max-w-3xl text-sm leading-7 text-ink/60">Planned and built a law firm website with a small
+              team: UI/UX planning, client discussions and frontend implementation in HTML, CSS and JavaScript.</p>
+            <a href="https://sslegalpartners.com/" target="_blank" rel="noopener noreferrer" class="lnk">Visit website
+              ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
-// mobile nav
-const mb=$('#menuButton'),nl=$('#navLinks');
-mb.addEventListener('click',()=>{const o=mb.getAttribute('aria-expanded')==='true';mb.setAttribute('aria-expanded',String(!o));nl.classList.toggle('hidden',o);nl.classList.toggle('flex',!o)});
-$$('.nav-link').forEach(l=>l.addEventListener('click',()=>{nl.classList.add('hidden');nl.classList.remove('flex');mb.setAttribute('aria-expanded','false')}));
+    <!-- EXPERIENCE -->
+    <section id="experience" class="mx-auto max-w-7xl px-5 py-24 lg:px-8">
+      <div class="reveal flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <p class="font-mono text-xs tracking-[.2em] text-forest">03 / EXPERIENCE</p>
+          <h2 class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Work that <span
+              class="hl">shaped me.</span></h2>
+        </div>
+        <p class="max-w-md text-sm leading-6 text-ink/55">AI-enabled engineering, product delivery, quality and
+          collaborative web development.</p>
+      </div>
+      <div class="mt-12 space-y-5">
+        <article class="exp reveal grid gap-6 md:grid-cols-[210px_1fr]">
+          <div>
+            <p class="font-mono text-[10px] tracking-widest text-forest">DEC 2024 — PRESENT</p>
+            <h3 class="mt-3 text-xl font-extrabold">Saksoft</h3>
+            <p class="mt-1 text-sm text-ink/60">Associate Consultant</p>
+            <p class="mt-2 text-xs text-ink/40">Center of Excellence · Noida</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-bold">Building AI agents, MCP integrations and Claude Skills for enterprise quality
+              engineering.</h4>
+            <ul class="bul mt-4 space-y-3 text-sm leading-7 text-ink/65">
+              <li>Designed and delivered an LLM + MCP agent workflow with human-in-the-loop review that turns
+                requirements into structured user stories and generated test cases.</li>
+              <li>Helped reduce a QA process from around two weeks to hours while maintaining 95%+ test coverage.</li>
+              <li>Built n8n workflows connecting MCP agents with Zephyr to retrieve saved test data and surface ticket
+                information, then added a conversational LLM interface.</li>
+              <li>Created three Claude Skills (Test Generator, BA Agent and PPT Creator) to support test generation,
+                business analysis and presentation workflows.</li>
+              <li>Contribute to an internal AI-driven QA platform for enterprise teams: API integrations, AI costing and
+                cost-performance trade-offs, product lifecycle and feature priorities, client demos, and deployment
+                across AWS and Azure environments.</li>
+              <li>Work across React/Vite, Node.js APIs, Docker, AWS/Azure infrastructure and RBAC, alongside AI team
+                members and experienced QA architects.</li>
+              <li>Take part in discovery conversations, client demos, feedback loops and feature refinement with
+                technical and business stakeholders.</li>
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-2 text-[11px] font-semibold text-ink/55"><span class="tag">LLMs +
+                MCP</span><span class="tag">Claude Skills</span><span class="tag">n8n</span><span
+                class="tag">React</span><span class="tag">Node.js</span><span class="tag">Docker</span><span
+                class="tag">AWS / Azure</span></div>
+          </div>
+        </article>
+        <article class="exp reveal grid gap-6 md:grid-cols-[210px_1fr]">
+          <div>
+            <p class="font-mono text-[10px] tracking-widest text-forest">FEB 2024 — DEC 2024</p>
+            <h3 class="mt-3 text-xl font-extrabold">360Logica</h3>
+            <p class="mt-1 text-sm text-ink/60">QA Trainee</p>
+            <p class="mt-2 text-xs text-ink/40">Noida, India</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-bold">Building a foundation in software quality and delivery.</h4>
+            <ul class="bul mt-4 space-y-3 text-sm leading-7 text-ink/65">
+              <li>Performed functional and API testing on an AI-based product, validating features against requirements
+                and identifying defects.</li>
+              <li>Worked with Agile workflows, testing methodologies and Jira-based task and defect tracking.</li>
+              <li>Collaborated with developers and stakeholders, developing a user-focused approach to product quality.
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article class="exp reveal grid gap-6 md:grid-cols-[210px_1fr]">
+          <div>
+            <p class="font-mono text-[10px] tracking-widest text-forest">FREELANCE PROJECT</p>
+            <h3 class="mt-3 text-xl font-extrabold">S &amp; S Legal Partners</h3>
+            <p class="mt-1 text-sm text-ink/60">Web Development</p>
+            <p class="mt-2 text-xs text-ink/40">Delhi, India</p>
+          </div>
+          <div>
+            <h4 class="text-lg font-bold">A collaborative website project for a law firm.</h4>
+            <p class="mt-4 text-sm leading-7 text-ink/65">Worked with a small team to plan and build a website for S
+              &amp; S Legal Partners and Associates. Contributed to UI/UX planning and frontend implementation, took
+              part in client discussions to understand requirements, and delivered through regular project meetings
+              using HTML, CSS, JavaScript and Git/GitHub.</p><a href="https://sslegalpartners.com/" target="_blank"
+              rel="noopener noreferrer" class="lnk">Visit live website ↗</a>
+          </div>
+        </article>
+      </div>
+      <div class="reveal mt-6 rounded-3xl bg-ink p-7 text-white md:p-8">
+        <p class="font-mono text-[10px] tracking-[.2em] text-lime">LEADERSHIP · DELHI TECHNICAL CAMPUS</p>
+        <h3 class="mt-3 text-xl font-extrabold">President &amp; Vice President — Cultural Societies</h3>
+        <p class="mt-3 max-w-4xl text-sm leading-7 text-white/65">Vice President from December 2021 to November 2022 and
+          President from December 2022 to December 2024. Coordinated multiple cultural societies, organised events and
+          supported teams. These roles strengthened my communication, planning, ownership and leadership skills.</p>
+      </div>
+    </section>
 
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');setTimeout(()=>e.target.classList.add('done'),1400);io.unobserve(e.target)}}),{threshold:.12});
-$$('.reveal').forEach(el=>io.observe(el));
+    <!-- TOOLKIT -->
+    <section id="toolkit" class="bg-ink py-24 text-white">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="reveal">
+          <p class="font-mono text-xs tracking-[.2em] text-lime">04 / TOOLKIT & APPROACH</p>
+          <h2 class="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Understanding the
+            system, not just the tool.</h2>
+          <p class="mt-5 max-w-2xl text-sm leading-7 text-white/55">I enjoy learning how the pieces of an AI product
+            work together: models, prompts, tools, APIs, orchestration, data, human review and product experience.</p>
+        </div>
+        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="dk spot reveal">
+            <p class="font-mono text-xs text-lime">01 / AI ENGINEERING</p>
+            <h3 class="mt-4 text-lg font-extrabold">Agents &amp; LLM systems</h3>
+            <p class="mt-3 text-sm leading-7 text-white/55">LLM workflows, agent concepts, MCP, tool integrations,
+              human-in-the-loop patterns, prompt and workflow design, RAG prototyping, Ollama and Hugging Face.</p>
+          </div>
+          <div class="dk spot reveal" style="--d:.08s">
+            <p class="font-mono text-xs text-lime">02 / AUTOMATION</p>
+            <h3 class="mt-4 text-lg font-extrabold">Skills &amp; connected workflows</h3>
+            <p class="mt-3 text-sm leading-7 text-white/55">Custom Claude Skills, n8n workflow automation, API
+              connections, enterprise tool integrations and Zephyr workflows.</p>
+          </div>
+          <div class="dk spot reveal" style="--d:.16s">
+            <p class="font-mono text-xs text-lime">03 / DEVELOPMENT</p>
+            <h3 class="mt-4 text-lg font-extrabold">Web &amp; APIs</h3>
+            <p class="mt-3 text-sm leading-7 text-white/55">JavaScript, React, Vite, Node.js, REST APIs, HTML, CSS,
+              Tailwind, SQL, Git/GitHub and Python fundamentals.</p>
+          </div>
+          <div class="dk spot reveal" style="--d:.24s">
+            <p class="font-mono text-xs text-lime">04 / PRODUCT & QUALITY</p>
+            <h3 class="mt-4 text-lg font-extrabold">Delivery mindset</h3>
+            <p class="mt-3 text-sm leading-7 text-white/55">Feature prioritisation, discovery, user stories, client
+              demos, feedback loops, QA strategy, API/functional testing, Jira and Agile/Scrum.</p>
+          </div>
+        </div>
+        <div class="reveal mt-7 rounded-2xl border border-white/10 bg-white/[.04] p-5 text-xs leading-6 text-white/40">
+          Additional exposure: Docker, Docker Compose, Linux/Ubuntu, AWS, Azure, RBAC, monitoring, patch management and
+          VAPT resolution. Python is at fundamentals level; RAG experience includes prototyping.</div>
+      </div>
+    </section>
 
-// counters
-const ease=t=>1-Math.pow(1-t,3);
-function count(el){const end=parseFloat(el.dataset.count),dec=+el.dataset.dec||0,suf=el.dataset.suf||'',t0=performance.now(),d=1400;
-(function f(n){const p=Math.min((n-t0)/d,1);el.textContent=(end*ease(p)).toFixed(dec)+(p===1?suf:'');if(p<1)requestAnimationFrame(f)})(t0)}
-if(!reduce){const co=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);co.unobserve(e.target)}}),{threshold:.6});$$('[data-count]').forEach(el=>{el.textContent='0';co.observe(el)})}
+    <!-- BEYOND WORK -->
+    <section id="beyond" class="mx-auto max-w-7xl px-5 py-24 lg:px-8">
+      <div class="reveal">
+        <p class="font-mono text-xs tracking-[.2em] text-forest">05 / BEYOND WORK</p>
+        <h2 class="mt-4 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">Always learning. <span
+            class="hl">Always moving.</span></h2>
+      </div>
+      <div class="mt-11 grid gap-5 lg:grid-cols-2">
+        <article class="card spot reveal">
+          <p class="font-mono text-[10px] tracking-widest text-forest">100 DAYS OF CODE</p>
+          <h3 class="mt-4 text-2xl font-extrabold">Small steps, consistent progress.</h3>
+          <p class="mt-4 text-sm leading-7 text-ink/60">I took part in the 100 Days of Code challenge on LinkedIn to
+            build consistency and strengthen my foundations in web development and data structures &amp; algorithms. It
+            taught me to practise regularly, learn in public and see how steady effort compounds.</p>
+          <div class="mt-5 flex flex-wrap gap-2"><span class="pill">Web Development</span><span
+              class="pill">DSA</span><span class="pill">Consistency</span></div>
+        </article>
+        <article class="card reveal" style="--d:.1s;background:rgba(220,213,255,.6)">
+          <p class="font-mono text-[10px] tracking-widest text-ink/55">A PERSONAL RESET</p>
+          <h3 class="mt-4 text-2xl font-extrabold">Football is my kind of downtime. <span
+              class="inline-block hover:animate-bounce">⚽</span></h3>
+          <p class="mt-4 text-sm leading-7 text-ink/65">Outside technology, I love playing football. It helps me reset,
+            stay active and enjoy the energy of working with a team. The teamwork, communication and quick decisions on
+            the field are qualities I value beyond the game too.</p>
+          <div class="mt-6 flex items-center gap-3"><span class="floaty text-3xl">⚽</span><span
+              class="text-xs font-semibold uppercase tracking-widest text-ink/55">Teamwork · Energy · Game on</span>
+          </div>
+        </article>
+      </div>
+      <article class="reveal mt-6 overflow-hidden rounded-3xl bg-forest text-white">
+        <div class="grid gap-8 p-7 md:grid-cols-[1fr_.9fr] md:p-9">
+          <div>
+            <p class="font-mono text-[10px] tracking-widest text-lime">INDIA AI IMPACT SUMMIT 2026</p>
+            <h3 class="mt-4 font-display text-3xl font-extrabold">AI should create impact, not just attention.</h3>
+            <p class="mt-4 text-sm leading-7 text-white/70">Attending the India AI Impact Summit 2026 was an inspiring
+              chance to hear discussions on data centres, education and the mindset needed to use AI well. I came away
+              thinking that AI should not be adopted simply because it is trending; its real value comes from solving
+              meaningful problems. I also heard perspectives from leaders including Sridhar Vembu, Demis Hassabis, Jay
+              Chaudhry, Ankush Sabharwal, John Fanelli and Ashwini Vaishnaw.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div
+              class="flex min-h-44 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-ink/20">
+              <img src="ai-summit-1.jpg" alt="India AI Impact Summit photograph"
+                class="h-full min-h-44 w-full object-cover transition duration-500 hover:scale-110"
+                onerror="this.parentElement.remove()">
+            </div>
+            <div
+              class="mt-8 flex min-h-44 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-ink/20">
+              <img src="ai-summit-2.jpg" alt="India AI Impact Summit photograph"
+                class="h-full min-h-44 w-full object-cover transition duration-500 hover:scale-110"
+                onerror="this.parentElement.remove()">
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
 
-// rotating headline words
-const words=['AI agents','MCP integrations','Claude Skills','n8n workflows'],rot=$('#rot');let wi=0;
-if(!reduce)setInterval(()=>{rot.style.transition='opacity .3s, transform .3s';rot.style.opacity=0;rot.style.transform='translateY(8px)';
-setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.style.transform='translateY(-8px)';requestAnimationFrame(()=>{rot.style.opacity=1;rot.style.transform='none'})},300)},2600);
-rot.style.display='inline-block';
+    <!-- EDUCATION -->
+    <section class="border-y border-ink/10 bg-[#e9e6de] py-16">
+      <div class="reveal mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-[.7fr_1.3fr] lg:px-8">
+        <div>
+          <p class="font-mono text-xs tracking-[.2em] text-forest">06 / EDUCATION</p>
+          <h2 class="mt-3 font-display text-3xl font-extrabold">My foundation.</h2>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-5 rounded-2xl bg-white p-6 shadow-card">
+          <div>
+            <p class="font-mono text-[10px] tracking-widest text-forest">2020 — 2024</p>
+            <h3 class="mt-2 text-xl font-extrabold">Delhi Technical Campus</h3>
+            <p class="mt-1 text-sm text-ink/55">B.Tech · Computer Science</p>
+          </div>
+          <p class="font-display text-4xl font-extrabold text-forest"><span data-count="8.9" data-dec="1">8.9</span>
+            <span class="text-xs font-semibold text-ink/45">CGPA</span>
+          </p>
+        </div>
+      </div>
+    </section>
 
-// marquee
-const items=['CLAUDE SKILLS','MCP','LLM AGENTS','n8n','ZEPHYR','HUMAN-IN-THE-LOOP','RAG','OLLAMA','HUGGING FACE','REACT','NODE.JS','DOCKER','AWS','AZURE'];
-const row=items.map(t=>`<span class="mx-6">${t}</span><span class="text-forest">✦</span>`).join('');
-$('#track').innerHTML=row+row;
+    <!-- CONTACT -->
+    <section id="contact" class="relative overflow-hidden bg-paper px-5 py-24 lg:px-8">
+      <div class="blob pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-lilac blur-3xl"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <div class="reveal relative overflow-hidden rounded-[2rem] bg-ink p-8 text-white shadow-soft md:p-14">
+          <div class="blob pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-forest/60 blur-3xl">
+          </div>
+          <div class="relative">
+            <p class="font-mono text-xs tracking-[.2em] text-lime">07 / LET'S CONNECT</p>
+            <h2 class="mt-5 max-w-3xl font-display text-4xl font-extrabold tracking-tight sm:text-6xl">Let's build
+              something useful.</h2>
+            <p class="mt-6 max-w-2xl text-base leading-8 text-white/60">I'm always interested in connecting with people
+              building thoughtful products, exploring applied AI or solving challenging customer problems. If my
+              experience could be relevant to your team, I'd be glad to talk.</p>
+            <div class="mt-8 flex flex-wrap gap-3"><a href="mailto:mohitsax27@gmail.com"
+                class="btn rounded-full bg-lime px-6 py-3 text-sm font-extrabold text-ink">Email me ↗</a><a
+                href="https://www.linkedin.com/in/mohitsaxenaa/" target="_blank" rel="noopener noreferrer"
+                class="btn rounded-full border border-white/20 px-6 py-3 text-sm font-bold text-white hover:border-lime hover:text-lime">Connect
+                on LinkedIn ↗</a></div>
+            <div class="mt-12 border-t border-white/10 pt-7">
+              <p class="mb-4 font-mono text-[10px] tracking-[.2em] text-white/35">FIND ME ONLINE</p>
+              <div class="flex flex-wrap gap-x-7 gap-y-4 text-xs font-bold tracking-widest"><a
+                  class="text-white/65 transition hover:text-lime" href="https://www.linkedin.com/in/mohitsaxenaa/"
+                  target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a
+                  class="text-white/65 transition hover:text-lime" href="https://twitter.com/mohitsaxenaa"
+                  target="_blank" rel="noopener noreferrer">TWITTER / X ↗</a><a
+                  class="text-white/65 transition hover:text-lime" href="https://github.com/mohitsaxenaa"
+                  target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a
+                  class="text-white/65 transition hover:text-lime" href="https://wa.me/8448122704" target="_blank"
+                  rel="noopener noreferrer">WHATSAPP ↗</a><a class="text-white/65 transition hover:text-lime"
+                  href="mailto:mohitsax27@gmail.com">EMAIL ↗</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-// cursor spotlight on cards
-$$('.spot').forEach(c=>c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+  <footer class="bg-paper px-5 py-7 text-xs text-ink/45 lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p>© <span id="year"></span> Mohit Saxena. Made with curiosity and care.</p><a href="#home"
+        class="font-semibold text-forest hover:underline">Back to top ↑</a>
+    </div>
+  </footer>
+  <a id="toTop" href="#home" aria-label="Back to top"
+    class="fixed bottom-6 right-6 z-50 flex h-11 w-11 translate-y-20 items-center justify-center rounded-full bg-forest text-white opacity-0 shadow-soft transition duration-300 hover:bg-ink">↑</a>
 
-// 3D tilt on portrait (mouse devices only)
-const tilt=$('#tilt');
-if(!reduce&&matchMedia('(hover:hover)').matches){
-tilt.parentElement.addEventListener('mousemove',e=>{const r=tilt.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`perspective(900px) rotateY(${x*9}deg) rotateX(${-y*9}deg)`});
-tilt.parentElement.addEventListener('mouseleave',()=>tilt.style.transform='')}
+  <script>
+    const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// scroll progress, back-to-top, active nav link
-const prog=$('#prog'),top_=$('#toTop');
-addEventListener('scroll',()=>{const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);prog.style.width=(p*100)+'%';
-const s=h.scrollTop>600;top_.classList.toggle('opacity-0',!s);top_.classList.toggle('translate-y-20',!s)},{passive:true});
-const links=$$('.nav-link'),so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
-$$('main section[id]').forEach(s=>so.observe(s));
-$('#year').textContent=new Date().getFullYear();
-</script>
+    // mobile nav
+    const mb = $('#menuButton'), nl = $('#navLinks');
+    mb.addEventListener('click', () => { const o = mb.getAttribute('aria-expanded') === 'true'; mb.setAttribute('aria-expanded', String(!o)); nl.classList.toggle('hidden', o); nl.classList.toggle('flex', !o) });
+    $$('.nav-link').forEach(l => l.addEventListener('click', () => { nl.classList.add('hidden'); nl.classList.remove('flex'); mb.setAttribute('aria-expanded', 'false') }));
+
+    // reveal on scroll
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); setTimeout(() => e.target.classList.add('done'), 1400); io.unobserve(e.target) } }), { threshold: .12 });
+    $$('.reveal').forEach(el => io.observe(el));
+
+    // counters
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    function count(el) {
+      const end = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0, suf = el.dataset.suf || '', t0 = performance.now(), d = 1400;
+      (function f(n) { const p = Math.min((n - t0) / d, 1); el.textContent = (end * ease(p)).toFixed(dec) + (p === 1 ? suf : ''); if (p < 1) requestAnimationFrame(f) })(t0)
+    }
+    if (!reduce) { const co = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { count(e.target); co.unobserve(e.target) } }), { threshold: .6 }); $$('[data-count]').forEach(el => { el.textContent = '0'; co.observe(el) }) }
+
+    // rotating headline words
+    const words = ['AI agents', 'MCP integrations', 'Claude Skills', 'n8n workflows'], rot = $('#rot'); let wi = 0;
+    if (!reduce) setInterval(() => {
+      rot.style.transition = 'opacity .3s, transform .3s'; rot.style.opacity = 0; rot.style.transform = 'translateY(8px)';
+      setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.style.transform = 'translateY(-8px)'; requestAnimationFrame(() => { rot.style.opacity = 1; rot.style.transform = 'none' }) }, 300)
+    }, 2600);
+    rot.style.display = 'inline-block';
+
+    // marquee
+    const items = ['CLAUDE SKILLS', 'MCP', 'LLM AGENTS', 'n8n', 'ZEPHYR', 'HUMAN-IN-THE-LOOP', 'RAG', 'OLLAMA', 'HUGGING FACE', 'REACT', 'NODE.JS', 'DOCKER', 'AWS', 'AZURE'];
+    const row = items.map(t => `<span class="mx-6">${t}</span><span class="text-forest">✦</span>`).join('');
+    $('#track').innerHTML = row + row;
+
+    // cursor spotlight on cards
+    $$('.spot').forEach(c => c.addEventListener('mousemove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px') }));
+
+    // 3D tilt on portrait (mouse devices only)
+    const tilt = $('#tilt');
+    if (!reduce && matchMedia('(hover:hover)').matches) {
+      tilt.parentElement.addEventListener('mousemove', e => { const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; tilt.style.transform = `perspective(900px) rotateY(${x * 9}deg) rotateX(${-y * 9}deg)` });
+      tilt.parentElement.addEventListener('mouseleave', () => tilt.style.transform = '')
+    }
+
+    // scroll progress, back-to-top, active nav link
+    const prog = $('#prog'), top_ = $('#toTop');
+    addEventListener('scroll', () => {
+      const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight); prog.style.width = (p * 100) + '%';
+      const s = h.scrollTop > 600; top_.classList.toggle('opacity-0', !s); top_.classList.toggle('translate-y-20', !s)
+    }, { passive: true });
+    const links = $$('.nav-link'), so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id)) }), { rootMargin: '-40% 0px -55% 0px' });
+    $$('main section[id]').forEach(s => so.observe(s));
+    $('#year').textContent = new Date().getFullYear();
+  </script>
 </body>
+
 </html>
